@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="description" content="FLY SETTINGS - Free Fire Mobile Gaming Tool">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>FLY SETTINGS - Free Fire Tool</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+<body>
+    <!-- Scanline Overlay -->
+    <div class="scanlines"></div>
+    
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 4L4 12v16l16 8 16-8V12L20 4z" stroke="url(#logoGradient)" stroke-width="2" fill="none"/>
+                    <path d="M20 4v32M4 12l16 8 16-8" stroke="url(#logoGradient)" stroke-width="2"/>
+                    <circle cx="20" cy="20" r="6" fill="url(#logoGradient)"/>
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00f0ff"/>
+                            <stop offset="100%" stop-color="#ff00aa"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <span class="brand-name">FLY</span>
+                <span class="brand-name accent">SETTINGS</span>
+            </div>
+        </div>
+        <div class="header-subtitle">Free Fire Gaming Tool</div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Tab -->
+        <section class="tab-content active" id="home">
+            <div class="welcome-banner">
+                <div class="banner-glow"></div>
+                <h1 class="banner-title">WELCOME TO <span class="gradient-text">FLY SETTINGS</span></h1>
+                <p class="banner-subtitle">Dominate the battlefield with pro settings</p>
+                <div class="banner-stats">
+                    <div class="stat-box">
+                        <span class="stat-value" id="stat-days">0</span>
+                        <span class="stat-label">Days Active</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">∞</span>
+                        <span class="stat-label">Skills Ready</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">🔥</span>
+                        <span class="stat-label">Win Rate</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h2 class="section-title">Quick Access</h2>
+                <div class="action-grid">
+                    <button class="action-card" data-tab="sensitivity">
+                        <div class="action-icon">🎯</div>
+                        <span>Sensitivity</span>
+                    </button>
+                    <button class="action-card" data-tab="weapons">
+                        <div class="action-icon">🔫</div>
+                        <span>Weapons</span>
+                    </button>
+                    <button class="action-card" data-tab="macro">
+                        <div class="action-icon">⚡</div>
+                        <span>Macro</span>
+                    </button>
+                    <button class="action-card" data-tab="optimize">
+                        <div class="action-icon">🚀</div>
+                        <span>Optimize</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="tips-section">
+                <h2 class="section-title">Pro Tips</h2>
+                <div class="tips-carousel">
+                    <div class="tip-card">
+                        <div class="tip-number">01</div>
+                        <p>Use 4x scope for mid-range combat. Lower sensitivity to 60-70 for better control.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">02</div>
+                        <p>Always equip headshot magazine + compensator for AR builds.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">03</div>
+                        <p>Enable gyro aiming for precise control in close combat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sensitivity Tab -->
+        <section class="tab-content" id="sensitivity">
+            <h2 class="section-title">⚙️ Sensitivitas</h2>
+            
+            <div class="sensitivity-presets">
+                <h3 class="subsection-title">Preset Pro Player</h3>
+                <div class="preset-grid">
+                    <button class="preset-btn" data-preset="cold">❄️ Cold</button>
+                    <button class="preset-btn" data-preset="balanced">⚖️ Balanced</button>
+                    <button class="preset-btn" data-preset="aggressive">🔥 Agresif</button>
+                    <button class="preset-btn" data-preset="custom">⚙️ Custom</button>
+                </div>
+            </div>
+
+            <div class="sensitivity-controls">
+                <h3 class="subsection-title">Pengaturan Sensitivity</h3>
+                
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label>Overall Sensitivity</label>
+                        <span class="slider-value" id="overall-value">50</span>
+                    </div>
+                    <input type="range" class="cyber-slider" id="overall-sens" min="0" max="100" value="50">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label>Red Dot / Holo</label>
+                        <span class="slider-value" id="reddot-value">50</span>
+                    </div>
+                    <input type="range" class="cyber-slider" id="reddot-sens" min="0" max="100" value="50">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label>Scope 2x</label>
+                        <span class="slider-value" id="scope2x-value">45</span>
+                    </div>
+                    <input type="range" class="cyber-slider" id="scope2x-sens" min="0" max="100" value="45">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label>Scope 4x</label>
+                        <span class="slider-value" id="scope4x-value">40</span>
+                    </div>
+                    <input type="range" class="cyber-slider" id="scope4x-sens" min="0" max="100" value="40">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label>AWP / Sniper</label>
+                        <span class="slider-value" id="sniper-value">30</span>
+                    </div>
+                    <input type="range" class="cyber-slider" id="sniper-sens" min="0" max="100" value="30">
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="cyber-btn primary" id="save-sens">
+                    <span class="btn-icon">💾</span> Simpan
+                </button>
+                <button class="cyber-btn secondary" id="copy-sens">
+                    <span class="btn-icon">📋</span> Copy
+                </button>
+                <button class="cyber-btn secondary" id="load-sens">
+                    <span class="btn-icon">📂</span> Load
+                </button>
+            </div>
+
+            <div class="toast" id="toast">Settings copied to clipboard!</div>
+        </section>
+
+        <!-- Weapons Tab -->
+        <section class="tab-content" id="weapons">
+            <h2 class="section-title">🔫 Senjata</h2>
+
+            <div class="weapon-categories">
+                <button class="category-btn active" data-category="ar">AR</button>
+                <button class="category-btn" data-category="smg">SMG</button>
+                <button class="category-btn" data-category="sniper">Sniper</button>
+                <button class="category-btn" data-category="shotgun">Shotgun</button>
+                <button class="category-btn" data-category="pistol">Pistol</button>
+            </div>
+
+            <div class="weapons-list" id="weapons-list">
+                <!-- Weapons will be populated by JavaScript -->
+            </div>
+
+            <div class="weapon-builds">
+                <h3 class="subsection-title">🏆 Best Builds</h3>
+                <div class="build-card">
+                    <div class="build-header">
+                        <span class="build-name">Meta AR Build</span>
+                        <span class="build-tier">S+</span>
+                    </div>
+                    <div class="build-attachments">
+                        <span class="attachment">Muzzle: Compensator</span>
+                        <span class="attachment">Mag: Extended Mag</span>
+                        <span class="attachment">Stock: Tactical Stock</span>
+                        <span class="attachment">Grip: Angled Grip</span>
+                    </div>
+                </div>
+                <div class="build-card">
+                    <div class="build-header">
+                        <span class="build-name">Rush SMG Build</span>
+                        <span class="build-tier">S</span>
+                    </div>
+                    <div class="build-attachments">
+                        <span class="attachment">Muzzle: Silencer</span>
+                        <span class="attachment">Mag: Extended Mag</span>
+                        <span class="attachment">Laser: Red Laser</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Macro Tab -->
+        <section class="tab-content" id="macro">
+            <h2 class="section-title">⚡ Macro</h2>
+
+            <div class="macro-toggles">
+                <h3 class="subsection-title">Quick Macro</h3>
+                
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <span class="toggle-name">One-Tap Fire</span>
+                        <span class="toggle-desc">Instant headshot macro</span>
+                    </div>
+                    <label class="cyber-toggle">
+                        <input type="checkbox" id="macro-onetap">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <span class="toggle-name">Auto Headshot</span>
+                        <span class="toggle-desc">Automatic headshot lock</span>
+                    </div>
+                    <label class="cyber-toggle">
+                        <input type="checkbox" id="macro-headshot">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <span class="toggle-name">Recoil Control</span>
+                        <span class="toggle-desc">Auto-recoil compensation</span>
+                    </div>
+                    <label class="cyber-toggle">
+                        <input type="checkbox" id="macro-recoil">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <span class="toggle-name">Speed Hack</span>
+                        <span class="toggle-desc">Movement speed boost</span>
+                    </div>
+                    <label class="cyber-toggle">
+                        <input type="checkbox" id="macro-speed">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="macro-library">
+                <h3 class="subsection-title">📚 Macro Library</h3>
+                <div class="macro-list">
+                    <div class="macro-item">
+                        <span class="macro-name">MP40 Perfect</span>
+                        <button class="macro-use-btn">Use</button>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-name">AK47 Recoil</span>
+                        <button class="macro-use-btn">Use</button>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-name">M4A1 Burst</span>
+                        <button class="macro-use-btn">Use</button>
+                    </div>
+                    <div class="macro-item">
+                        <span class="macro-name">AWM Quick Scope</span>
+                        <button class="macro-use-btn">Use</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="custom-macro">
+                <h3 class="subsection-title">✏️ Custom Macro</h3>
+                <textarea class="macro-input" id="custom-macro-input" placeholder="Masukkan script macro..."></textarea>
+                <div class="action-buttons">
+                    <button class="cyber-btn primary" id="save-macro">Save Macro</button>
+                    <button class="cyber-btn secondary" id="clear-macro">Clear</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Optimize Tab -->
+        <section class="tab-content" id="optimize">
+            <h2 class="section-title">🚀 Optimasi</h2>
+
+            <div class="device-info">
+                <h3 class="subsection-title">📱 Device Info</h3>
+                <div class="info-card">
+                    <div class="info-row">
+                        <span>Device:</span>
+                        <span id="device-model">Detecting...</span>
+                    </div>
+                    <div class="info-row">
+                        <span>OS:</span>
+                        <span id="device-os">Detecting...</span>
+                    </div>
+                    <div class="info-row">
+                        <span>RAM:</span>
+                        <span id="device-ram">Detecting...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="optimize-toggles">
+                <h3 class="subsection-title">⚡ Performance</h3>
+                
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <span class="toggle-name">Game Booster</span>
+                        <span class="toggle-desc">Optimize CPU/GPU</span>
+                    </div>
+                    <label class="cyber-toggle">
+                        <input type="checkbox" id="opt-booster">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <span class="toggle-name">Battery Saver</span>
+                        <span class="toggle-desc">Reduce battery drain</span>
+                    </div>
+                    <label class="cyber-toggle">
+                        <input type="checkbox" id="opt-battery">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <span class="toggle-name">Anti-Lag Mode</span>
+                        <span class="toggle-desc">Reduce network latency</span>
+                    </div>
+                    <label class="cyber-toggle">
+                        <input type="checkbox" id="opt-antilag">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="graphics-settings">
+                <h3 class="subsection-title">🎮 Rekomendasi Graphics</h3>
+                
+                <div class="setting-row">
+                    <span>Graphics Quality</span>
+                    <select class="cyber-select" id="graphics-quality">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="hd">HD</option>
+                        <option value="hdr" selected>HDR</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <span>Frame Rate</span>
+                    <select class="cyber-select" id="frame-rate">
+                        <option value="30">30 FPS</option>
+                        <option value="45">45 FPS</option>
+                        <option value="60" selected>60 FPS</option>
+                        <option value="90">90 FPS</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <span>Anti-Aliasing</span>
+                    <select class="cyber-select" id="anti-aliasing">
+                        <option value="off">Off</option>
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tips-optimize">
+                <h3 class="subsection-title">💡 Tips Performa</h3>
+                <ul class="tips-list">
+                    <li>Use WiFi instead of mobile data for stable connection</li>
+                    <li>Close background apps before playing</li>
+                    <li>Keep phone at optimal temperature</li>
+                    <li>Use Game Mode if available on device</li>
+                    <li>Enable "Don't Keep Activities" in developer options</li>
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+                <button class="cyber-btn primary" id="apply-optimize">
+                    <span class="btn-icon">✅</span> Apply Settings
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="home">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" data-tab="sensitivity">
+            <span class="nav-icon">🎯</span>
+            <span class="nav-label">Sensitiv</span>
+        </button>
+        <button class="nav-item" data-tab="weapons">
+            <span class="nav-icon">🔫</span>
+            <span class="nav-label">Senjata</span>
+        </button>
+        <button class="nav-item" data-tab="macro">
+            <span class="nav-icon">⚡</span>
+            <span class="nav-label">Macro</span>
+        </button>
+        <button class="nav-item" data-tab="optimize">
+            <span class="nav-icon">🚀</span>
+            <span class="nav-label">Optimize</span>
+        </button>
+    </nav>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
